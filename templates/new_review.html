@@ -20,34 +20,17 @@
             Arvio: <br />
             <input type="text" name="verdict" size="8" pattern="[0-5]" required /> / 5
         </p>
+        {% for class in classes %}
         <p>
-            Genre: <br />
-            <select name="genre">
+            {{ class }}: <br />
+            <select name="classes">
                 <option value="">(valitse)</option>
-                <option value="">pop</option>
-                <option value="">rock</option>
-                <option value="">rap</option>
-                <option value="">r&b</option>
-                <option value="">edm</option>
-                <option value="">country</option>
-                <option value="">k-pop</option>
-                <option value="">muu</option>
+            {% for option in classes[class] %}
+                <option value="{{ class }}:{{ option }}">{{ option }}</option>
+            {% endfor %}
             </select>
         </p>
-        <p>
-            Vuosikymmen: <br />
-            <select name="decade">
-                <option value="">(valitse)</option>
-                <option value="">20s</option>
-                <option value="">10s</option>
-                <option value="">00s</option>
-                <option value="">90s</option>
-                <option value="">80s</option>
-                <option value="">70s</option>
-                <option value="">60s</option>
-                <option value="">muu</option>
-            </select>
-        </p>
+        {% endfor %}
         <input type="submit" value="Luo arvostelu" />
     </form>
 </body>

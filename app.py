@@ -48,7 +48,8 @@ def show_review(review_id):
 @app.route("/new_review")
 def new_review():
     require_login()
-    return render_template("new_review.html")
+    classes = reviews.get_all_classes()
+    return render_template("new_review.html", classes=classes)
 
 @app.route("/create_review", methods=["POST"])
 def create_review():
@@ -66,12 +67,10 @@ def create_review():
     user_id = session.get("user_id")
 
     classes = []
-    genre = request.form["genre"]
-    if genre:
-        classes.append(("Genre", genre))
-    decade = request.form["decade"]
-    if decade:
-        classes.append(("Vuosikymmen", decade))
+    for entry in request.form.getlist("classes"):
+        if entry:
+            parts = entry.split(":")
+            classes.append((parts[0], parts[1]))
 
     reviews.add_review(title, description, verdict, user_id, classes)
 
