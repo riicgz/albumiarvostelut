@@ -20,7 +20,7 @@
         Arvio: {{ review.verdict }} / 5
     </p>
     <p>
-        Arvostelija: {{ review.username }}
+        Arvostelija: <a href="/user/{{ review.user_id }}">{{ review.username }}</a>
     </p>
     <p>
         <a href="/">Takaisin</a>
