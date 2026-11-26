@@ -5,6 +5,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import config
 import db
 import reviews
+import re
 
 app = Flask(__name__)
 app.secret_key =  config.secret_key
@@ -45,8 +46,14 @@ def create_review():
     require_login()
 
     title = request.form["title"]
+    if not title or len(title) > 150:
+        abort(403)
     description = request.form["description"]
+    if not description or len(description) > 2000:
+        abort(403)
     verdict = request.form["verdict"]
+    if not re.search("^[0-5]$", verdict):
+        abort(403)
     user_id = session.get("user_id")
 
     reviews.add_review(title, description, verdict, user_id)
@@ -74,7 +81,11 @@ def update_review():
         abort(403)
 
     title = request.form["title"]
+    if not title or len(title) > 150:
+        abort(403)
     description = request.form["description"]
+    if not description or len(description) > 2000:
+        abort(403)
 
     reviews.update_review(review_id, title, description)
 
