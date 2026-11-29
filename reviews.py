@@ -23,6 +23,18 @@ def add_review(title, description, verdict, user_id, classes):
     for title, value in classes:
         db.execute(sql, [review_id, title, value])
 
+def add_comment(review_id, user_id, content):
+    sql = """INSERT INTO comments (review_id, user_id, content)
+             VALUES (?, ?, ?)"""
+    db.execute(sql, [review_id, user_id, content])
+
+def get_comments(review_id):
+    sql = """SELECT comments.content, users.id user_id, users.username
+             FROM comments, users
+             WHERE comments.review_id = ? AND comments.user_id = users.id
+             ORDER BY comments.id DESC"""
+    return db.query(sql, [review_id])
+
 def get_classes(review_id):
     sql = "SELECT title, value FROM review_classes WHERE review_id = ?"
     return db.query(sql, [review_id])

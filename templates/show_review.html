@@ -14,7 +14,7 @@
     </p>
     {% endif %}
     <p>
-        {{ reivew.description}}
+        {{ review.description }}
     </p>
     <p>
         Arvio: {{ review.verdict }} / 5
@@ -32,6 +32,19 @@
         </ul>
     </p>
     {% endif %}
+    <h2>Kommentit</h2>
+    <ul>
+        {% for comment in comments %}
+        <li><a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>: {{ comment.content }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Uusi kommentti</h3>
+    <form action="/create_comment" method="post">
+        Kommentti: <br />
+        <textarea name="content" rows="8" cols="60" maxlength="2000" required></textarea>
+        <input type="hidden" name="review_id" value="{{ review.id }}">
+        <input type="submit" value="Luo kommentti" />
+    </form>
     <p>
         <a href="/">Takaisin</a>
     </p>
