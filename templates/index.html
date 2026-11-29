@@ -1,41 +1,13 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-    <title>Albumi-arvostelut</title>
-</head>
+{% block title %}Albumi-arvostelut{% endblock %}
 
-<body>
-    <h1>Albumi-arvostelut</h1>
+{% block content %}
+<h2>Arvostelut</h2>
 
-    {% if session.username %}
-    <p>
-        Olet kirjautunut nimellä {{ session.username }}, id-numerosi on {{ session.user_id }}
-    </p>
-    <p>
-        <a href="/logout">Kirjaudu ulos</a>
-    </p>
-    <p>
-        <a href="/new_review">Uusi arvostelu</a>
-    </p>
-    {% else %}
-    <p>
-        <a href="/login">Kirjaudu sisään</a>
-        <a href="/register">Luo tunnus</a>
-    </p>
-    {% endif %}
-
-    <p>
-        <a href="/find_review">Etsi arvostelu</a>
-    </p>
-
-    <h2>Arvostelut</h2>
-
-    <ul>
-        {% for review in reviews %}
-        <li><a href="/review/{{ review.id }}">{{ review.title }}</a></li>
-        {% endfor %}
-    </ul>
-</body>
-
-</html>
+<ul>
+    {% for review in reviews %}
+    <li><a href="/review/{{ review.id }}">{{ review.title }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

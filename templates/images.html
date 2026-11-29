@@ -1,41 +1,32 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-    <title>Arvostelun kuvat</title>
-</head>
+{% block title %}Arvostelun kuvat{% endblock %}
 
-<body>
-    <h1>Arvostelun kuvat</h1>
+{% block content %}
+<h2>Arvostelun kuvat</h2>
 
+<p>
+    Arvostelussa on {{ images | count }} kuvaa.
+</p>
+
+<form action="/remove_images" method="post">
+    {% for image in images %}
+    <input type="checkbox" name="image_id" value="{{ image.id }}">
+    <img src="/image/{{ image.id }}" />
+    <br />
+    {% endfor %}
+    <input type="hidden" name="review_id" value="{{review.id }}">
     <p>
-        Arvostelussa on {{ images | count }} kuvaa.
+        <input type="submit" value="Poista valitut" />
     </p>
-
-    <form action="/remove_images" method="post">
-        {% for image in images %}
-        <input type="checkbox" name="image_id" value="{{ image.id }}">
-        <img src="/image/{{ image.id }}" />
-        <br />
-        {% endfor %}
-        <input type="hidden" name="review_id" value="{{review.id }}">
-        <p>
-            <input type="submit" value="Poista valitut" />
-        </p>
     </form>
 
-    <h2>Lisää uusi kuva</h2>
-    <form action="/add_image" method="post" enctype="multipart/form-data">
-        <p>
-            Kuva: <input type="file" name="image" accept=".png" />
-        </p>
+<h3>Lisää uusi kuva</h3>
+<form action="/add_image" method="post" enctype="multipart/form-data">
+    <p>
+        Kuva: <input type="file" name="image" accept=".png" />
+    </p>
         <input type="hidden" name="review_id" value="{{ review.id }}">
         <input type="submit" value="Lähetä" />
     </form>
-
-    <p>
-        <a href="/review/{{ review.id }}">Takaisin</a>
-    </p>
-</body>
-
-</html>
+{% endblock %}
