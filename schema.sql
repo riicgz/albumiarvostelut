@@ -31,3 +31,9 @@ CREATE TABLE review_classes (
     title TEXT,
     value TEXT
 );
+
+CREATE TABLE images (
+    id INTEGER PRIMARY KEY,
+    review_id INTEGER REFERENCES reviews,
+    image BLOB
+);

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Arvostelun kuvat</title>
+</head>
+
+<body>
+    <h1>Arvostelun kuvat</h1>
+
+    <p>
+        Arvostelussa on {{ images | count }} kuvaa.
+    </p>
+
+    <h2>Lisää uusi kuva</h2>
+    <form action="/add_image" method="post" enctype="multipart/form-data">
+        <p>
+            Kuva: <input type="file" name="image" accept=".png" />
+        </p>
+        <input type="hidden" name="review_id" value="{{ review.id }}">
+        <input type="submit" value="Lähetä" />
+    </form>
+
+    <p>
+        <a href="/review/{{ review.id }}">Takaisin</a>
+    </p>
+</body>
+
+</html>

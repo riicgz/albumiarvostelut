@@ -35,6 +35,20 @@ def get_comments(review_id):
              ORDER BY comments.id DESC"""
     return db.query(sql, [review_id])
 
+def get_images(review_id):
+    sql = "SELECT id FROM images WHERE review_id = ?"
+    return db.query(sql, [review_id])
+
+def add_image(review_id, image):
+    sql = "INSERT INTO images (review_id, image) VALUES (?, ?)"
+    db.execute(sql, [review_id, image])
+
+def get_image(image_id):
+    print(image_id)
+    sql = "SELECT image FROM images WHERE id = ?"
+    result = db.query(sql, [image_id])
+    return result[0][0] if result else None
+
 def get_classes(review_id):
     sql = "SELECT title, value FROM review_classes WHERE review_id = ?"
     return db.query(sql, [review_id])
