@@ -163,6 +163,22 @@ def add_image():
     reviews.add_image(review_id, image)
     return redirect("/image/" + str(review_id))
 
+@app.route("/remove_images", methods=["POST"])
+def remove_images():
+    require_login()
+
+    review_id = request.form["review_id"]
+    review = reviews.get_review(review_id)
+    if not review:
+        abort(404)
+    if review["user_id"] != session("image_id"):
+        abort(403)
+
+    for image_id in request.form.getlist("image_id"):
+        reviews.remove_image(review_id, image_id)
+
+    return redirect("/images/" + str(review_id))
+
 @app.route("/update_review", methods=["POST"])
 def update_review():
     require_login()

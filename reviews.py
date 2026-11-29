@@ -44,10 +44,13 @@ def add_image(review_id, image):
     db.execute(sql, [review_id, image])
 
 def get_image(image_id):
-    print(image_id)
     sql = "SELECT image FROM images WHERE id = ?"
     result = db.query(sql, [image_id])
     return result[0][0] if result else None
+
+def remove_image(review_id, image_id):
+    sql = "DELETE FROM images WHERE id = ? AND review_id = ?"
+    db.execute(sql, [image_id, review_id])
 
 def get_classes(review_id):
     sql = "SELECT title, value FROM review_classes WHERE review_id = ?"
