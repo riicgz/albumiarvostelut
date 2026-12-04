@@ -61,7 +61,7 @@ def get_reviews():
     return db.query(sql)
 
 def get_review(review_id):
-    sql = """SELECT reivews.id,
+    sql = """SELECT reviews.id,
                     reviews.title,
                     reviews.description,
                     reviews.verdict,
@@ -82,7 +82,7 @@ def update_review(review_id, title, description, classes):
     sql = "DELETE FROM review_classes WHERE review_id = ?"
     db.execute(sql, [review_id])
 
-    sql = "INSERT INTO review_classes (item_id, title, value) VALUES (?, ?, ?)"
+    sql = "INSERT INTO review_classes (review_id, title, value) VALUES (?, ?, ?)"
     for title, value in classes:
         db.execute(sql, [review_id, title, value])
 

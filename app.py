@@ -31,7 +31,7 @@ def show_user(user_id):
 def find_review():
     query = request.args.get("query")
     if query:
-        results: reviews.find_reviews(query)
+        results = reviews.find_reviews(query)
     else:
         query = ""
         results = []
@@ -44,6 +44,7 @@ def show_review(review_id):
         abort(404)
     classes = reviews.get_classes(review_id)
     comments = reviews.get_comments(review_id)
+    images = reviews.get_images(review_id)
     return render_template("show_review.html", review=review, classes=classes, comments=comments, images=images)
 
 @app.route("/image/<int:image_id>")
@@ -128,7 +129,7 @@ def edit_review(review_id):
 
     return render_template("edit_review.html", review=review, classes=classes, all_classes=all_classes)
 
-@app.route("/image/<int:review_id>")
+@app.route("/images/<int:review_id>")
 def edit_images(review_id):
     require_login()
     review = reviews.get_review(review_id)
@@ -161,7 +162,7 @@ def add_image():
         return "VIRHE: liian suuri kuva"
 
     reviews.add_image(review_id, image)
-    return redirect("/image/" + str(review_id))
+    return redirect("/images/" + str(review_id))
 
 @app.route("/remove_images", methods=["POST"])
 def remove_images():
@@ -171,7 +172,7 @@ def remove_images():
     review = reviews.get_review(review_id)
     if not review:
         abort(404)
-    if review["user_id"] != session("image_id"):
+    if review["user_id"] != session["image_id"]:
         abort(403)
 
     for image_id in request.form.getlist("image_id"):
@@ -236,7 +237,7 @@ def register():
     return render_template("register.html")
 
 @app.route("/create", methods=["POST"])
-def createl():
+def create():
     username = request.form["username"]
     password1 = request.form["password1"]
     password2 = request.form["password2"]
