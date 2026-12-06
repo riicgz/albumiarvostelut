@@ -3,6 +3,7 @@
 
 * Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään sovellukseen.
 * Käyttäjä pystyy lisäämään, muokkaamaan ja poistamaan arvosteluita.
+* Käyttäjä pystyy lisäämään kuvia arvosteluun.
 * Käyttäjä näkee sovellukseen lisätyt arvostelut.
 * Käyttäjä pystyy etsimään arvosteluja hakusanalla.
 * Sovelluksessa on käyttäjäsivut, jotka näyttävät tilastoja ja käyttäjän lisäämät arvostelut.
