@@ -57,7 +57,15 @@ def get_classes(review_id):
     return db.query(sql, [review_id])
 
 def get_reviews():
-    sql = "SELECT id, title FROM reviews ORDER BY id DESC"
+    sql = """SELECT reviews.id,
+                    reviews.title,
+                    users.id user_id,
+                    users.username,
+                    COUNT(comments.id) comment_count
+             FROM reviews JOIN users ON reviews.user_id = users.id
+                          LEFT JOIN comments ON reviews.id = comments.review_id
+             GROUP BY reviews.id
+             ORDER BY reviews.id DESC"""
     return db.query(sql)
 
 def get_review(review_id):
