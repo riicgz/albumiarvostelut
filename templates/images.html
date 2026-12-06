@@ -13,7 +13,7 @@
 <form action="/remove_images" method="post">
     {% for image in images %}
     <input type="checkbox" name="image_id" value="{{ image.id }}">
-    <img src="/image/{{ image.id }}" />
+    <img src="/image/{{ image.id }}" alt="Arvostelun kuva" />
     <br />
     {% endfor %}
     <input type="hidden" name="review_id" value="{{ review.id }}">
@@ -26,7 +26,8 @@
 <h4>Lisää uusi kuva</h4>
 <form action="/add_image" method="post" enctype="multipart/form-data">
     <p>
-        Kuva: <input type="file" name="image" accept=".png" />
+        <label for="image">Kuva</label>:
+        <input type="file" name="image" id="image" accept=".png" />
     </p>
         <input type="hidden" name="review_id" value="{{ review.id }}">
         <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />

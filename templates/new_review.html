@@ -6,21 +6,21 @@
 <h2>Uusi arvostelu</h2>
 <form action="/create_review" method="post">
     <p>
-        Albumin nimi: <br />
-        <input type="text" name="title" maxlength="150" required />
+        <label for="title">Albumin nimi</label>: <br />
+        <input type="text" name="title" id="title" maxlength="150" required />
     </p>
     <p>
-        Arvostelu: <br />
-        <textarea name="description" rows="8" cols="60" maxlength="2000" required></textarea>
+        <label for="description">Arvostelu</label>: <br />
+        <textarea name="description" id="description" rows="8" cols="60" maxlength="2000" required></textarea>
     </p>
     <p>
-        Arvio: <br />
-        <input type="text" name="verdict" size="8" pattern="[0-5]" required /> / 5
+        <label for="verdict">Arvio</label>: <br />
+        <input type="text" name="verdict" id="verdict" size="8" pattern="[0-5]" required /> / 5
     </p>
     {% for class in classes %}
     <p>
-        {{ class }}: <br />
-        <select name="classes">
+        <label for="class{{ class }}">{{ class }}</label>: <br />
+        <select name="classes" id="class{{ class }}">
             <option value="">(valitse)</option>
         {% for option in classes[class] %}
             <option value="{{ class }}:{{ option }}">{{ option }}</option>

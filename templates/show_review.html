@@ -12,10 +12,10 @@
 </p>
 {% endif %}
 {% for image in images %}
-<img src="/image/{{ image.id }}" />
+<img src="/image/{{ image.id }}" alt="Arvostelun kuva" />
 {% endfor %}
 <p>
-    {{ review.description }}
+    {{ review.description | show_lines }}
 </p>
 <ul>
     <li>Arvio: {{ review.verdict }} / 5</li>
@@ -35,8 +35,8 @@
 {% if session.user_id %}
 <h4>Uusi kommentti</h4>
 <form action="/create_comment" method="post">
-    Kommentti: <br />
-    <textarea name="content" rows="8" cols="60" maxlength="2000" required></textarea>
+    <label for="content">Kommentti</label>: <br />
+    <textarea name="content" id="content" rows="8" cols="60" maxlength="2000" required></textarea>
     <input type="hidden" name="review_id" value="{{ review.id }}">
     <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Luo kommentti" />
