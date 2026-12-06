@@ -92,7 +92,8 @@ def create_review():
 
     reviews.add_review(title, description, verdict, user_id, classes)
 
-    return redirect("/")
+    review_id = db.last_insert_id()
+    return redirect("/review/" + str(review_id))
 
 @app.route("/create_comment", methods=["POST"])
 def create_comment():

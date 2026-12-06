@@ -17,28 +17,22 @@
 <p>
     {{ review.description }}
 </p>
-<p>
-    Arvio: {{ review.verdict }} / 5
-</p>
-<p>
-    Arvostelija: <a href="/user/{{ review.user_id }}">{{ review.username }}</a>
-</p>
+<ul>
+    <li>Arvio: {{ review.verdict }} / 5</li>
+    <li>Arvostelija: <a href="/user/{{ review.user_id }}">{{ review.username }}</a></li>
 {% if classes %}
-<p>
-    Luokitukset:
-    <ul>
-        {% for class in classes %}
-        <li>{{ class.title }}: {{ class.value }}</li>
-        {% endfor %}
-    </ul>
-</p>
+    {% for class in classes %}
+    <li>{{ class.title }}: {{ class.value }}</li>
+    {% endfor %}
 {% endif %}
+</ul>
 <h3>Kommentit</h3>
 <ul>
     {% for comment in comments %}
     <li><a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>: {{ comment.content }}</li>
     {% endfor %}
 </ul>
+{% if session.user_id %}
 <h4>Uusi kommentti</h4>
 <form action="/create_comment" method="post">
     Kommentti: <br />
@@ -46,4 +40,5 @@
     <input type="hidden" name="review_id" value="{{ review.id }}">
     <input type="submit" value="Luo kommentti" />
 </form>
+{% endif %}
 {% endblock %}
