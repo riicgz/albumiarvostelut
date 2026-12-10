@@ -1,16 +1,18 @@
+import re
 import secrets
 import sqlite3
+
 from flask import Flask
 from flask import abort, flash, make_response, redirect, render_template, request, session
 import markupsafe
+
 import config
 import db
 import reviews
-import re
 import users
 
 app = Flask(__name__)
-app.secret_key =  config.secret_key
+app.secret_key = config.SECRET_KEY
 
 def require_login():
     if "user_id" not in session:
@@ -19,7 +21,7 @@ def require_login():
 def check_csrf():
     if "csrf_token" not in request.form:
         abort(403)
-    if request.form["csrf_token"] != session["csrf_token"]:
+    if request.form["csrf_token"] != session.get["csrf_token"]:
         abort(403)
 
 @app.template_filter()
@@ -38,8 +40,8 @@ def show_user(user_id):
     user = users.get_user(user_id)
     if not user:
         abort(404)
-    reviews = users.get_reviews(user_id)
-    return render_template("show_user.html", user=user, reviews=reviews)
+    review_list = users.get_reviews(user_id)
+    return render_template("show_user.html", user=user, reviews=review_list)
 
 @app.route("/find_review")
 def find_review():
@@ -59,7 +61,8 @@ def show_review(review_id):
     classes = reviews.get_classes(review_id)
     comments = reviews.get_comments(review_id)
     images = reviews.get_images(review_id)
-    return render_template("show_review.html", review=review, classes=classes, comments=comments, images=images)
+    return render_template("show_review.html", review=review, classes=classes,
+                           comments=comments, images=images)
 
 @app.route("/image/<int:image_id>")
 def show_image(image_id):
@@ -144,7 +147,8 @@ def edit_review(review_id):
     for entry in reviews.get_classes(review_id):
         classes[entry["title"]] = entry["value"]
 
-    return render_template("edit_review.html", review=review, classes=classes, all_classes=all_classes)
+    return render_template("edit_review.html", review=review,
+                           classes=classes, all_classes=all_classes)
 
 @app.route("/images/<int:review_id>")
 def edit_images(review_id):
@@ -193,7 +197,7 @@ def remove_images():
     review = reviews.get_review(review_id)
     if not review:
         abort(404)
-    if review["user_id"] != session["image_id"]:
+    if review["user_id"] != session["user_id"]:
         abort(403)
 
     for image_id in request.form.getlist("image_id"):
@@ -249,13 +253,12 @@ def remove_review(review_id):
     if request.method == "GET":
         return render_template("remove_review.html", review=review)
 
-    if request.method == "POST":
-        check_csrf()
-        if "remove" in request.form:
-            reviews.remove_review(review_id)
-            return redirect("/")
-        else:
-            return redirect("/review/" + str(review_id))
+    check_csrf()
+    if "remove" in request.form:
+        reviews.remove_review(review_id)
+        return redirect("/")
+
+    return redirect("/review/" + str(review_id))
 
 @app.route("/register")
 def register():
@@ -283,19 +286,18 @@ def login():
     if request.method == "GET":
         return render_template("login.html")
 
-    if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
+    username = request.form["username"]
+    password = request.form["password"]
 
-        user_id = users.check_login(username, password)
-        if user_id:
-            session["user_id"] = user_id
-            session["username"] = username
-            session["csrf_token"] = secrets.token_hex(16)
-            return redirect("/")
-        else:
-            flash("VIRHE: väärä tunnus tai salasana")
-            return redirect("/login")
+    user_id = users.check_login(username, password)
+    if user_id:
+        session["user_id"] = user_id
+        session["username"] = username
+        session["csrf_token"] = secrets.token_hex(16)
+        return redirect("/")
+
+    flash("VIRHE: väärä tunnus tai salasana")
+    return redirect("/login")
 
 @app.route("/logout")
 def logout():

@@ -6,9 +6,9 @@ def get_all_classes():
 
     classes = {}
     for title, value in result:
-        classes[title] = []
-        for title, value in result:
-            classes[title].append(value)
+        if title not in classes:
+            classes[title] = []
+        classes[title].append(value)
 
     return classes
 
@@ -20,8 +20,8 @@ def add_review(title, description, verdict, user_id, classes):
     review_id = db.last_insert_id()
 
     sql = "INSERT INTO review_classes (review_id, title, value) VALUES (?, ?, ?)"
-    for title, value in classes:
-        db.execute(sql, [review_id, title, value])
+    for class_title, value in classes:
+        db.execute(sql, [review_id, class_title, value])
 
 def add_comment(review_id, user_id, content):
     sql = """INSERT INTO comments (review_id, user_id, content)
@@ -91,8 +91,8 @@ def update_review(review_id, title, description, classes):
     db.execute(sql, [review_id])
 
     sql = "INSERT INTO review_classes (review_id, title, value) VALUES (?, ?, ?)"
-    for title, value in classes:
-        db.execute(sql, [review_id, title, value])
+    for class_title, value in classes:
+        db.execute(sql, [review_id, class_title, value])
 
 def remove_review(review_id):
     sql = "DELETE FROM comments WHERE review_id = ?"
