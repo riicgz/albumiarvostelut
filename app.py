@@ -7,7 +7,6 @@ from flask import abort, flash, make_response, redirect, render_template, reques
 import markupsafe
 
 import config
-import db
 import reviews
 import users
 
@@ -21,7 +20,7 @@ def require_login():
 def check_csrf():
     if "csrf_token" not in request.form:
         abort(403)
-    if request.form["csrf_token"] != session.get["csrf_token"]:
+    if request.form["csrf_token"] != session.get("csrf_token"):
         abort(403)
 
 @app.template_filter()
