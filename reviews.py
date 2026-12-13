@@ -83,11 +83,12 @@ def get_review(review_id):
     result = db.query(sql, [review_id])
     return result[0] if result else None
 
-def update_review(review_id, title, description, classes):
+def update_review(review_id, title, description, verdict, classes):
     sql = """UPDATE reviews SET title = ?,
-                                description = ?
+                                description = ?,
+                                verdict = ?
                             WHERE id = ?"""
-    db.execute(sql, [title, description, review_id])
+    db.execute(sql, [title, description, verdict, review_id])
 
     sql = "DELETE FROM review_classes WHERE review_id = ?"
     db.execute(sql, [review_id])

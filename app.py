@@ -100,7 +100,9 @@ def create_review():
     classes = []
     for entry in request.form.getlist("classes"):
         if entry:
-            class_title, class_value = entry.split(":")
+            if ":" not in entry:
+                abort(403)
+            class_title, class_value = entry.split(":", 1)
             if class_title not in all_classes:
                 abort(403)
             if class_value not in all_classes[class_title]:
@@ -221,20 +223,25 @@ def update_review():
     description = request.form["description"]
     if not description or len(description) > 2000:
         abort(403)
+    verdict = request.form["verdict"]
+    if not re.fullmatch("[0-5]", verdict):
+        abort(403)
 
     all_classes = reviews.get_all_classes()
 
     classes = []
     for entry in request.form.getlist("classes"):
         if entry:
-            class_title, class_value = entry.split(":")
+            if ":" not in entry:
+                abort(403)
+            class_title, class_value = entry.split(":", 1)
             if class_title not in all_classes:
                 abort(403)
             if class_value not in all_classes[class_title]:
                 abort(403)
             classes.append((class_title, class_value))
 
-    reviews.update_review(review_id, title, description, classes)
+    reviews.update_review(review_id, title, description, verdict, classes)
 
     return redirect("/review/" + str(review_id))
 
@@ -264,9 +271,18 @@ def register():
 
 @app.route("/create", methods=["POST"])
 def create():
-    username = request.form["username"]
+    username = request.form["username"].strip()
     password1 = request.form["password1"]
     password2 = request.form["password2"]
+
+    if not username or len(username) > 30:
+        flash("VIRHE: tunnus on tyhjä tai liian pitkä")
+        return redirect("/register")
+
+    if not password1 or len(password1) > 30:
+        flash("VIRHE: salasana on tyhjä tai liian pitkä")
+        return redirect("/register")
+
     if password1 != password2:
         flash("VIRHE: salasanat eivät ole samat")
         return redirect("/register")

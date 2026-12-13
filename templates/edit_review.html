@@ -14,6 +14,10 @@
     <label for="description">Arvostelu:</label>: <br />
     <textarea name="description" id="description" rows="8" cols="60" maxlength="2000" required>{{ review.description }}</textarea>
   </p>
+  <p>
+    <label for="verdict">Arvio</label>: <br />
+    <input type="text" name="verdict" id="verdict" value="{{ review.verdict }}" pattern="[0-5]" required /> / 5
+  </p>
   <input type="hidden" name="review_id" value="{{ review.id }}" />
   {% for class in all_classes %}
   <p>
