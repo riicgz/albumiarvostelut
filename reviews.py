@@ -114,10 +114,18 @@ def remove_review(review_id):
     sql = "DELETE FROM reviews WHERE id = ?"
     db.execute(sql, [review_id])
 
-def find_reviews(query):
+def find_reviews(query, page, page_size):
     sql = """SELECT id, title
              FROM reviews
              WHERE title LIKE ? OR description LIKE ?
-             ORDER BY id DESC"""
+             ORDER BY id DESC
+             LIMIT ? OFFSET ?"""
     like = "%" + query + "%"
-    return db.query(sql, [like, like])
+    limit = page_size
+    offset = page_size * (page - 1)
+    return db.query(sql, [like, like, limit, offset])
+
+def find_review_count(query):
+    sql = "SELECT COUNT(*) FROM reviews WHERE title LIKE ? OR description LIKE ?"
+    like = "%" + query + "%"
+    return db.query(sql, [like, like])[0][0]

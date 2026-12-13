@@ -57,13 +57,24 @@ def show_user(user_id):
 
 @app.route("/find_review")
 def find_review():
-    query = request.args.get("query")
+    query = request.args.get("query", "").strip()
+    page = request.args.get("page", 1, type=int)
+    page_size = 10
+
     if query:
-        results = reviews.find_reviews(query)
+        review_count = reviews.find_review_count(query)
     else:
-        query = ""
+        review_count = 0
+
+    page_count = max(1, (review_count + page_size - 1) // page_size)
+    if page < 1 or page > page_count:
+        abort(404)
+
+    if query:
+        results = reviews.find_reviews(query, page, page_size)
+    else:
         results = []
-    return render_template("find_review.html", query=query, results=results)
+    return render_template("find_review.html", query=query, results=results, page=page, page_count=page_count)
 
 @app.route("/review/<int:review_id>")
 def show_review(review_id):
