@@ -13,6 +13,11 @@ import users
 app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 
+@app.before_request
+def create_csrf_token():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(16)
+
 def require_login():
     if "user_id" not in session:
         abort(403)
@@ -279,6 +284,7 @@ def register():
 
 @app.route("/create", methods=["POST"])
 def create():
+    check_csrf()
     username = request.form["username"].strip()
     password1 = request.form["password1"]
     password2 = request.form["password2"]
@@ -307,7 +313,7 @@ def create():
 def login():
     if request.method == "GET":
         return render_template("login.html")
-
+    check_csrf()
     username = request.form["username"]
     password = request.form["password"]
 
@@ -321,9 +327,9 @@ def login():
     flash("VIRHE: väärä tunnus tai salasana")
     return redirect("/login")
 
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
 def logout():
-    if "user_id" in session:
-        del session["user_id"]
-        del session["username"]
+    require_login()
+    check_csrf()
+    session.clear()
     return redirect("/")
