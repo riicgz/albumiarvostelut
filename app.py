@@ -1,10 +1,10 @@
 import re
 import secrets
 import sqlite3
-import time
+# import time
 
 from flask import Flask
-from flask import abort, flash, make_response, redirect, render_template, request, session, g
+from flask import abort, flash, make_response, redirect, render_template, request, session # g
 import markupsafe
 
 import config
@@ -19,15 +19,15 @@ def create_csrf_token():
     if "csrf_token" not in session:
         session["csrf_token"] = secrets.token_hex(16)
 
-@app.before_request
-def before_request():
-    g.start_time = time.time()
+# @app.before_request
+# def before_request():
+#     g.start_time = time.time()
 
-@app.after_request
-def after_request(response):
-    elapsed_time = round(time.time() - g.start_time, 2)
-    print("elapsed time:", elapsed_time, "s")
-    return response
+# @app.after_request
+# def after_request(response):
+#     elapsed_time = round(time.time() - g.start_time, 2)
+#     print("elapsed time:", elapsed_time, "s")
+#     return response
 
 def require_login():
     if "user_id" not in session:
@@ -73,7 +73,8 @@ def show_user(user_id):
         abort(404)
 
     review_list = users.get_reviews(user_id, page, page_size)
-    return render_template("show_user.html", user=user, reviews=review_list, page=page, page_count=page_count, review_count=review_count)
+    return render_template("show_user.html", user=user, reviews=review_list,
+                           page=page, page_count=page_count, review_count=review_count)
 
 @app.route("/find_review")
 def find_review():
@@ -94,7 +95,8 @@ def find_review():
         results = reviews.find_reviews(query, page, page_size)
     else:
         results = []
-    return render_template("find_review.html", query=query, results=results, page=page, page_count=page_count)
+    return render_template("find_review.html", query=query, results=results,
+                           page=page, page_count=page_count)
 
 @app.route("/review/<int:review_id>")
 def show_review(review_id):
