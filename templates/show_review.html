@@ -29,7 +29,7 @@
 <h3>Kommentit</h3>
 <ul>
     {% for comment in comments %}
-    <li><a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>: {{ comment.content }}</li>
+    <li><a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>: {{ comment.content | show_lines }}</li>
     {% endfor %}
 </ul>
 {% if session.user_id %}

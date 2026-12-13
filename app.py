@@ -84,10 +84,10 @@ def create_review():
     require_login()
     check_csrf()
 
-    title = request.form["title"]
+    title = request.form["title"].strip()
     if not title or len(title) > 150:
         abort(403)
-    description = request.form["description"]
+    description = request.form["description"].strip()
     if not description or len(description) > 2000:
         abort(403)
     verdict = request.form["verdict"]
@@ -217,10 +217,10 @@ def update_review():
     if review["user_id"] != session["user_id"]:
         abort(403)
 
-    title = request.form["title"]
+    title = request.form["title"].strip()
     if not title or len(title) > 150:
         abort(403)
-    description = request.form["description"]
+    description = request.form["description"].strip()
     if not description or len(description) > 2000:
         abort(403)
     verdict = request.form["verdict"]

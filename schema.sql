@@ -37,3 +37,8 @@ CREATE TABLE images (
     review_id INTEGER REFERENCES reviews,
     image BLOB
 );
+
+CREATE INDEX idx_reviews_user_id ON reviews (user_id);
+CREATE INDEX idx_comments_review_id ON comments (review_id);
+CREATE INDEX idx_review_classes_review_id ON review_classes (review_id);
+CREATE INDEX idx_images_review_id ON images (review_id);
