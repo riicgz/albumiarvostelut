@@ -31,8 +31,16 @@ def show_lines(content):
 
 @app.route("/")
 def index():
-    all_reviews = reviews.get_reviews()
-    return render_template("index.html", reviews=all_reviews)
+    page = request.args.get("page", 1, type=int)
+    page_size = 10
+    review_count = reviews.review_count()
+    page_count = max(1, (review_count + page_size - 1) // page_size)
+
+    if page < 1 or page > page_count:
+        abort(404)
+
+    all_reviews = reviews.get_reviews(page, page_size)
+    return render_template("index.html", reviews=all_reviews, page=page, page_count=page_count)
 
 @app.route("/user/<int:user_id>")
 def show_user(user_id):

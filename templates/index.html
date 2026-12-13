@@ -9,7 +9,19 @@
 <div class="review">
 <a href="/review/{{ review.id }}">{{ review.title }}</a> <br />
 Arvostelija: <a href="/user/{{ review.user_id }}">{{ review.username }}</a> <br />
-Kommenttien määrä: {{ review.comment_count}}
-{% endfor %}
+Kommenttien määrä: {{ review.comment_count }}
 </div>
+{% endfor %}
+
+<p>
+    {% if page > 1 %}
+    <a href="/?page={{ page - 1 }}">&lt;&lt;</a>
+    {% endif %}
+
+    Sivu {{ page }}/{{ page_count }}
+
+    {% if page < page_count %}
+    <a href="/?page={{ page + 1 }}">&gt;&gt;</a>
+    {% endif %}
+</p>
 {% endblock %}

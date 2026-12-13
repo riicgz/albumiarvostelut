@@ -58,7 +58,7 @@ def get_classes(review_id):
     sql = "SELECT title, value FROM review_classes WHERE review_id = ?"
     return db.query(sql, [review_id])
 
-def get_reviews():
+def get_reviews(page, page_size):
     sql = """SELECT reviews.id,
                     reviews.title,
                     users.id user_id,
@@ -67,8 +67,15 @@ def get_reviews():
              FROM reviews JOIN users ON reviews.user_id = users.id
                           LEFT JOIN comments ON reviews.id = comments.review_id
              GROUP BY reviews.id
-             ORDER BY reviews.id DESC"""
-    return db.query(sql)
+             ORDER BY reviews.id DESC
+             LIMIT ? OFFSET ?"""
+    limit = page_size
+    offset = page_size * (page - 1)
+    return db.query(sql, [limit, offset])
+
+def review_count():
+    sql = "SELECT COUNT(*) FROM reviews"
+    return db.query(sql)[0][0]
 
 def get_review(review_id):
     sql = """SELECT reviews.id,
