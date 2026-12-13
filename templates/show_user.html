@@ -5,7 +5,7 @@
 {% block content %}
 <h2>Käyttäjä {{ user.username }}</h2>
 <p>
-    Käyttäjältä on yhteensä {{ reviews | count }} arvostelua.
+    Käyttäjältä on yhteensä {{ review_count }} arvostelua.
 </p>
 <h3>Arvostelut</h3>
 <ul>
@@ -13,4 +13,14 @@
     <li><a href="/review/{{ review.id }}">{{ review.title }}</a></li>
     {% endfor %}
 </ul>
+
+<p>
+    {% if page > 1 %}
+    <a href="/user/{{ user.id }}?page={{ page - 1 }}">&lt;&lt;</a>
+    {% endif %}
+    Sivu {{ page }}/{{ page_count }}
+    {% if page < page_count %}
+    <a href="/user/{{ user.id }}?page={{ page + 1 }}">&gt;&gt;</a>
+    {% endif %}
+</p>
 {% endblock %}

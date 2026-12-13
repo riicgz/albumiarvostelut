@@ -52,8 +52,17 @@ def show_user(user_id):
     user = users.get_user(user_id)
     if not user:
         abort(404)
-    review_list = users.get_reviews(user_id)
-    return render_template("show_user.html", user=user, reviews=review_list)
+
+    page = request.args.get("page", 1, type=int)
+    page_size = 10
+    review_count = users.review_count(user_id)
+    page_count = max(1, (review_count + page_size - 1) // page_size)
+
+    if page < 1 or page > page_count:
+        abort(404)
+
+    review_list = users.get_reviews(user_id, page, page_size)
+    return render_template("show_user.html", user=user, reviews=review_list, page=page, page_count=page_count, review_count=review_count)
 
 @app.route("/find_review")
 def find_review():
