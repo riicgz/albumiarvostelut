@@ -1,4 +1,4 @@
-# Albumi arvostelut
+# Albumi-arvostelut
 
 
 * Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään sovellukseen.
@@ -49,3 +49,38 @@ flask run
 ```
 
 Sovellusta voi käyttää osoitteessa <http://127.0.0.1:5000>.
+
+## Sovelluksen testaus suurella tietomäärällä
+Sovelluksen suorituskykyä testattiin keinotekoisella testiaineistolla, jonka avulla selvitettiin, miten tietokannan rivimäärien merkittävä kasvaminen vaikuttaa sovelluksen tehokkuuteen.
+
+Tietokanta täytettiin `seed.py`-skriptillä seuraavilla määrillä:
+
+| Entiteetti | Määrä |
+| :--- | :--- |
+| **Käyttäjät** | 1 000 |
+| **Arvostelut** | 100 000 |
+| **Kommentit** | 1 000 000 |
+
+### Testitulokset ja havainnot
+Testauksessa mitattiin etusivun viiden ensimmäisen sivun käsittelyajat. Jokaisella sivulla näytettiin kymmenen arvostelua sekä niihin liittyvien kommenttien lukumäärät.
+
+Mittaukset suoritettiin ensin ilman kommenttitaulun `review_id`-sarakkeen indeksiä ja sen jälkeen indeksin kanssa.
+
+| Sivu | Ilman indeksia (s) | Indeksin kanssa (s) |
+| :--- | :--- | :--- |
+| **1** | 2.44 | 0.01 |
+| **2** | 2.25 | 0.01 |
+| **3** | 2.29 | 0.01 |
+| **4** | 2.22 | 0.01 |
+| **5** | 2.22 | 0.01 |
+
+#### Tietokantaindeksin vaikutus
+Tietokantaan lisättiin indeksi `idx_comments_review_id`, joka kohdistuu `comments`-taulun `review_id`-sarakkeeseen. Indeksin avulla tietokanta pystyy löytämään tiettyyn arvosteluun liittyvät kommentit tehokkaammin.
+
+Ilman indeksiä sivupyynnön käsittely kesti keskimäärin 2,284 sekuntia. Indeksin lisäämisen jälkeen keskimääräinen käsittelyaika oli 0,01 sekuntia.
+
+#### Johtopäätökset
+Mittaustulosten perusteella indeksin lisääminen paransi sovelluksen suorituskykyä huomattavasti. Keskimääräinen käsittelyaika lyheni noin 99,56 prosenttia, eli käsittely oli mittaustulosten perusteella noin 228 kertaa nopeampaa.
+
+Testaus osoittaa, että sivutuksen ja tietokantaindeksien avulla sovellus pystyy käsittelemään suuria tietomääriä tehokkaasti ilman merkittävää viivettä etusivulla.
+
