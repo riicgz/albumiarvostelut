@@ -1,9 +1,10 @@
 import re
 import secrets
 import sqlite3
+import time
 
 from flask import Flask
-from flask import abort, flash, make_response, redirect, render_template, request, session
+from flask import abort, flash, make_response, redirect, render_template, request, session, g
 import markupsafe
 
 import config
@@ -17,6 +18,16 @@ app.secret_key = config.SECRET_KEY
 def create_csrf_token():
     if "csrf_token" not in session:
         session["csrf_token"] = secrets.token_hex(16)
+
+@app.before_request
+def before_request():
+    g.start_time = time.time()
+
+@app.after_request
+def after_request(response):
+    elapsed_time = round(time.time() - g.start_time, 2)
+    print("elapsed time:", elapsed_time, "s")
+    return response
 
 def require_login():
     if "user_id" not in session:
@@ -124,7 +135,7 @@ def create_review():
     if not description or len(description) > 2000:
         abort(403)
     verdict = request.form["verdict"]
-    if not re.search("^[0-5]$", verdict):
+    if not re.fullmatch("[0-5]", verdict):
         abort(403)
     user_id = session.get("user_id")
 
